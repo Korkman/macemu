@@ -332,6 +332,18 @@ void ADBKeyUp(int code)
 	TriggerInterrupt();
 }
 
+/*
+ *  Release all keys that are currently marked as down in the matrix
+ */
+
+void ADBReleaseAllKeys(void)
+{
+	for (int code = 0; code < 128; code++) {
+		if (MATRIX(code))
+			ADBKeyUp(code);
+	}
+}
+
 
 /*
  *  ADB interrupt function (executed as part of 60Hz interrupt)
