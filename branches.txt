@@ -1,0 +1,5 @@
+# Branches which are merged into "appimage", in this order.
+# Lines starting with # are ignored.
+phantom-keys
+jit-preserve-r15
+lowmem-redirect
