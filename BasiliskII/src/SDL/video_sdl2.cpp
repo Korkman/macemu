@@ -1474,6 +1474,9 @@ static void keycode_init(void)
 
 		// Get keycode file path from preferences
 		const char *kc_path = PrefsFindString("keycodefile");
+		// Without one, use the file named by the environment (set by packages which are not installed in DATADIR)
+		if (!kc_path || !*kc_path) kc_path = getenv("MACEMU_KEYCODES");
+		if (kc_path && !*kc_path) kc_path = NULL;
 
 		// Open keycode table
 		FILE *f = fopen(kc_path && *kc_path ? kc_path : KEYCODE_FILE_NAME, "r");
