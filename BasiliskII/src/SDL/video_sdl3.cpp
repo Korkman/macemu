@@ -286,7 +286,7 @@ SS_NS_BEGIN
 
 static void *vm_acquire_framebuffer(uint32 size)
 {
-#if defined(HAVE_MACH_VM) || defined(HAVE_MMAP_VM) && defined(__aarch64__)
+#if defined(HAVE_MACH_VM) || defined(HAVE_MMAP_VM) && (defined(__aarch64__) || defined(SHEEPSHAVER) && defined(NATMEM_OFFSET))
 	return vm_acquire_reserved(size);
 #else
 	// always try to reallocate framebuffer at the same address
@@ -307,7 +307,7 @@ static void *vm_acquire_framebuffer(uint32 size)
 
 static inline void vm_release_framebuffer(void *fb, uint32 size)
 {
-#if !(defined(HAVE_MACH_VM) || defined(HAVE_MMAP_VM) && defined(__aarch64__))
+#if !(defined(HAVE_MACH_VM) || defined(HAVE_MMAP_VM) && (defined(__aarch64__) || defined(SHEEPSHAVER) && defined(NATMEM_OFFSET)))
 	vm_release(fb, size);
 #endif
 }
