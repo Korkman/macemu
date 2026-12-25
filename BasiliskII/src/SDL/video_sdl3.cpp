@@ -137,6 +137,14 @@ static const bool use_vosf = false;					// VOSF not possible
 static bool ctrl_down = false;						// Flag: Ctrl key pressed (for use with hotkeys)
 static bool opt_down = false;						// Flag: Opt/Alt key pressed (for use with hotkeys)
 static bool cmd_down = false;						// Flag: Cmd/Super/Win key pressed (for use with hotkeys)
+
+// Clear any keys left down in the emulated keyboard (e.g. after a lost key-up event)
+static void release_all_keys(void)
+{
+	ADBReleaseAllKeys();
+	ctrl_down = opt_down = cmd_down = false;
+}
+
 static bool quit_full_screen = false;				// Flag: DGA close requested from redraw thread
 static bool emerg_quit = false;						// Flag: Ctrl-Esc pressed, emergency quit requested from MacOS thread
 static bool emul_suspended = false;					// Flag: Emulator suspended
@@ -768,6 +776,7 @@ static SDL_Surface *init_sdl_video(int width, int height, int depth, Uint32 flag
 			return NULL;
 		}
 		SDL_SyncWindow(sdl_window); // needed for fullscreen
+		release_all_keys();
 		set_window_name();
 	}
 	
@@ -2418,6 +2427,11 @@ static void handle_events(void)
 			case SDL_EVENT_WINDOW_EXPOSED:
 				// Hidden parts exposed, force complete refresh of window
 				force_complete_window_refresh();
+				break;
+
+			case SDL_EVENT_WINDOW_FOCUS_GAINED:
+				// Stale key-down state may survive focus changes; start from a clean keyboard
+				release_all_keys();
 				break;
 					
 			case SDL_EVENT_WINDOW_RESTORED:

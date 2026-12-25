@@ -32,6 +32,7 @@ extern void ADBMouseUp(int button);
 
 extern void ADBKeyDown(int code);
 extern void ADBKeyUp(int code);
+extern void ADBReleaseAllKeys(void);
 
 extern void ADBInterrupt(void);
 
